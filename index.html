@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA ÉLITE 7.0 | CALIBRADOR DE OJO CLÍNICO</title>
+    <!-- Tailwind CSS para diseño y maquetación de alta velocidad -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&family=Orbitron:wght@700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MathJax para renderizar notaciones estadísticas periciales de forma matemática -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        esmeralda: '#00FF88',
+                        celeste: '#00FFFF',
+                        'esmeralda-glow': 'rgba(0, 255, 136, 0.3)',
+                        'celeste-glow': 'rgba(0, 255, 255, 0.3)',
+                        negro: '#050505',
+                        gris: '#111827',
+                        'gris-panel': '#090d16',
+                        'borde-cyber': '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                        ui: ['Orbitron', 'sans-serif'],
+                        mono: ['Courier Prime', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .custom-glow-esmeralda {
+            box-shadow: 0 0 15px var(--tw-color-esmeralda-glow), inset 0 0 5px var(--tw-color-esmeralda-glow);
+        }
+        .custom-glow-celeste {
+            box-shadow: 0 0 15px var(--tw-color-celeste-glow), inset 0 0 5px var(--tw-color-celeste-glow);
+        }
+        .text-glow-esmeralda {
+            text-shadow: 0 0 8px #00FF88;
+        }
+        .text-glow-celeste {
+            text-shadow: 0 0 8px #00FFFF;
+        }
+        .scroller::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scroller::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        .scroller::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        .scroller::-webkit-scrollbar-thumb:hover {
+            background: #00FF88;
+        }
+    </style>
+</head>
+<body class="bg-black text-slate-300 font-sans min-h-screen flex flex-col overflow-y-auto lg:overflow-hidden">
+
+    <!-- CABECERA INSTITUCIONAL -->
+    <header class="bg-black border-b border-borde-cyber px-6 py-4 flex justify-between items-center z-10">
+        <div class="flex items-center gap-4">
+            <div class="w-3 h-3 rounded-full bg-celeste animate-pulse"></div>
+            <div>
+                <h1 class="font-ui text-md tracking-widest text-celeste text-glow-celeste">SISTEMA ÉLITE 7.0 — ENTRENAMIENTO TÁCTICO</h1>
+                <p class="text-xs text-slate-500 font-mono">CALIBRADOR DE OJO CLÍNICO Y REFLEJOS DIAGNÓSTICOS</p>
+            </div>
+        </div>
+        <div class="text-right font-mono text-xs">
+            <span class="text-slate-500">AUTOR DEL MÉTODO:</span>
+            <span class="text-slate-200 block">DR. Y MGTER. RUBÉN M. PEREYRA</span>
+        </div>
+    </header>
+
+    <!-- ÁREA DE CONTROL PRINCIPAL -->
+    <main class="flex-grow flex flex-col items-center justify-center p-6 overflow-hidden">
+        
+        <!-- PANTALLA 1: MENÚ DE INICIO / SELECCIÓN DE MODO -->
+        <div id="screen-welcome" class="max-w-3xl w-full bg-gris-panel border border-borde-cyber rounded-lg p-8 text-center relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-celeste/5 rounded-full blur-xl"></div>
+            
+            <div class="mb-6">
+                <i class="fa-solid fa-crosshairs text-5xl text-celeste text-glow-celeste mb-4"></i>
+                <h2 class="text-3xl font-bold text-white uppercase tracking-wider">COCKPIT DE CALIBRACIÓN PERICIAL</h2>
+                <p class="text-slate-400 text-sm max-w-lg mx-auto font-mono mt-2">
+                    Calibre su agudeza visual y reflejos teóricos frente a micro-escenarios proyectivos aleatorios bajo presión clínica extrema.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                <!-- Modo Práctica -->
+                <div class="bg-black/40 border border-borde-cyber p-5 rounded-lg hover:border-esmeralda transition duration-300 text-left flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-esmeralda"></span>
+                            <h3 class="text-md font-bold text-white font-ui uppercase">Modo Práctica Libre</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-mono">
+                            Explore de manera guiada las fichas y marcadores clínicos más complejos de la batería Élite (Bender, Rorschach, Desiderativo, HTP) sin límite de tiempo.
+                        </p>
+                    </div>
+                    <button onclick="startPracticeMode()" class="w-full mt-4 bg-transparent hover:bg-esmeralda hover:text-black text-esmeralda border border-esmeralda text-xs uppercase font-bold py-2.5 transition tracking-wider">
+                        Abrir Ficheros
+                    </button>
+                </div>
+
+                <!-- Modo Desafío Contrarreloj -->
+                <div class="bg-black/40 border border-borde-cyber p-5 rounded-lg hover:border-celeste transition duration-300 text-left flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-celeste animate-ping"></span>
+                            <h3 class="text-md font-bold text-white font-ui uppercase">Cockpit Desafío</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-mono">
+                            Prueba de agudeza pura: 10 reactivos interactivos con 15 segundos por pregunta. Las respuestas lentas o erróneas aumentarán su índice de riesgo pericial.
+                        </p>
+                    </div>
+                    <button onclick="startChallengeMode()" class="w-full mt-4 bg-transparent hover:bg-celeste hover:text-black text-celeste border border-celeste text-xs uppercase font-bold py-2.5 transition tracking-wider">
+                        Iniciar Desafío
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t border-borde-cyber pt-4 flex justify-between items-center text-[10px] font-mono text-slate-500">
+                <span>REQUERIMIENTO: RIGOR METODO-CLÍNICO</span>
+                <span>VERSIÓN ÉLITE v.25.06</span>
+            </div>
+        </div>
+
+        <!-- PANTALLA 2: MODO PRÁCTICA (FLASHCARDS EN CLÍNICA) -->
+        <div id="screen-practice" class="hidden max-w-5xl w-full h-full flex flex-col lg:grid lg:grid-cols-12 gap-6 overflow-hidden">
+            <!-- Barra Lateral: Selector de Reactivos -->
+            <div class="lg:col-span-4 bg-gris-panel border border-borde-cyber rounded-lg p-4 flex flex-col overflow-hidden justify-between">
+                <div>
+                    <h4 class="text-xs font-mono text-esmeralda uppercase mb-4 tracking-widest">[Fichero de Reactivos]</h4>
+                    <div id="practice-reactives-list" class="space-y-2 overflow-y-auto max-h-[400px] scroller pr-1">
+                        <!-- Botones inyectados por JS -->
+                    </div>
+                </div>
+                <button onclick="backToMenu()" class="w-full mt-4 bg-neutral-900 hover:bg-neutral-800 text-slate-400 text-xs uppercase font-bold py-3 border border-borde-cyber transition tracking-wider">
+                    ← Volver al Cockpit
+                </button>
+            </div>
+
+            <!-- Panel Central: Visualizador y Explicación -->
+            <div class="lg:col-span-8 bg-gris-panel border border-borde-cyber rounded-lg p-6 flex flex-col justify-between overflow-y-auto scroller">
+                <div class="flex justify-between items-center border-b border-borde-cyber pb-3 mb-4">
+                    <span id="practice-badge-test" class="bg-esmeralda/10 border border-esmeralda/20 text-esmeralda text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold">BENDER</span>
+                    <span id="practice-id-label" class="text-xs text-slate-500 font-mono">MARCADOR: B-01</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <!-- Vector SVG -->
+                    <div class="bg-white border border-neutral-300 rounded p-4 flex flex-col justify-center items-center min-h-[200px]">
+                        <div id="practice-svg-container" class="w-full flex justify-center items-center">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Datos Clínicos -->
+                    <div class="space-y-4">
+                        <div>
+                            <h3 id="practice-title" class="text-lg font-bold text-white font-ui uppercase">Corteza sombreada</h3>
+                            <p id="practice-origin" class="text-xs text-slate-500 font-mono">Reactivo: H-T-P (Árbol)</p>
+                        </div>
+                        <div class="bg-black/40 border border-borde-cyber/50 p-3 rounded font-mono">
+                            <span class="text-esmeralda text-[10px] font-bold block mb-1">CORRELATO METAPSICOLÓGICO:</span>
+                            <p id="practice-correlate" class="text-xs text-slate-400 leading-relaxed text-justify">
+                                Vivencia de agresión física o psicológica introyectada. Marca huella mnemónica de trauma temprano asentada en la coraza de contacto yoica.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-borde-cyber pt-4 mt-6">
+                    <h5 class="text-white text-xs font-mono uppercase mb-2">Convergencia Crítica Recomendada:</h5>
+                    <p id="practice-convergence" class="text-xs text-slate-400 leading-relaxed text-justify font-mono">
+                        Debe cruzarse con la respuesta de León en CAT-A (Lámina 3) visto como enfermo para consolidar hipótesis de sometimiento activo frente a figura paterna abusiva.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: MODO DESAFÍO COCKPIT (TIME-ATTACK) -->
+        <div id="screen-challenge" class="hidden max-w-5xl w-full h-full flex flex-col lg:grid lg:grid-cols-12 gap-6 overflow-hidden">
+            <!-- Columna Central: Imagen Estímulo y Cronómetro -->
+            <div class="lg:col-span-5 bg-gris-panel border border-borde-cyber rounded-lg p-5 flex flex-col justify-between overflow-hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs text-slate-400 font-mono">Desafío: <span id="challenge-question-num" class="text-celeste font-bold">1/10</span></span>
+                    <span class="bg-red-950/40 border border-red-500 text-red-400 font-mono text-[10px] px-2 py-0.5 rounded uppercase font-bold tracking-wider">COCKPIT ACTIVO</span>
+                </div>
+
+                <!-- Barra de Tiempo -->
+                <div class="w-full bg-black border border-borde-cyber h-2.5 rounded overflow-hidden mb-4">
+                    <div id="challenge-timer-bar" class="h-full bg-celeste transition-all duration-1000" style="width: 100%;"></div>
+                </div>
+
+                <!-- Imagen SVG Estímulo -->
+                <div class="flex-grow bg-white border border-neutral-300 rounded p-4 flex flex-col justify-center items-center relative overflow-hidden min-h-[220px]">
+                    <div id="challenge-svg-container" class="w-full flex justify-center items-center">
+                        <!-- SVG Inyectado dinámicamente -->
+                    </div>
+                    <div class="absolute bottom-2 right-2 bg-black/80 px-2 py-1 rounded border border-borde-cyber/50">
+                        <span id="challenge-origin-tag" class="text-[9px] font-mono text-slate-500 uppercase">Reactivo: Bender Gestalt</span>
+                    </div>
+                </div>
+
+                <div class="bg-black/50 p-3 rounded mt-3 border border-borde-cyber/50">
+                    <span class="text-slate-500 text-[10px] font-mono uppercase block">INDICADOR OBSERVADO:</span>
+                    <p id="challenge-indicator-desc" class="text-xs text-slate-300 font-mono mt-1">
+                        Rotación de la Figura A en un ángulo superior a 45 grados.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Opciones y Feedback -->
+            <div class="lg:col-span-7 bg-gris-panel border border-borde-cyber rounded-lg p-5 flex flex-col justify-between overflow-hidden">
+                <div class="flex justify-between items-center border-b border-borde-cyber pb-3 mb-4">
+                    <h3 class="text-md font-bold text-white font-ui uppercase">Evaluación de Inferencia</h3>
+                    <div class="flex items-center gap-1.5 font-mono text-xs">
+                        <i class="fa-solid fa-clock text-celeste text-glow-celeste animate-pulse"></i>
+                        <span id="challenge-timer-label" class="text-celeste font-bold font-mono">15s</span>
+                    </div>
+                </div>
+
+                <!-- Opciones de Respuesta -->
+                <div class="flex-grow overflow-y-auto scroller pr-1">
+                    <h4 class="text-xs font-mono text-slate-400 mb-3 uppercase tracking-wider">Seleccione el correlato pericial / metapsicológico exacto:</h4>
+                    <div id="challenge-options-container" class="space-y-3">
+                        <!-- Botones de opción inyectados por JS -->
+                    </div>
+                </div>
+
+                <!-- Barra de control inferior del desafío -->
+                <div class="border-t border-borde-cyber pt-4 mt-4 flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div id="challenge-alert-dot" class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
+                        <span id="challenge-alert-message" class="text-[11px] font-mono text-slate-500">SISTEMA EN ESPERA DE RESPUESTA...</span>
+                    </div>
+                    <button onclick="resetSimulator()" class="text-xs text-slate-500 hover:text-white font-bold uppercase tracking-wider font-mono transition">
+                        Abortar Desafío
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 4: RESULTADO DEL DESAFÍO / REPORTE DE CALIBRACIÓN -->
+        <div id="screen-results" class="hidden max-w-4xl w-full bg-gris-panel border border-borde-cyber rounded-lg p-8 text-center custom-glow-celeste relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-celeste/5 rounded-full blur-xl"></div>
+            
+            <div class="mb-4">
+                <i class="fa-solid fa-gauge-high text-4xl text-celeste text-glow-celeste mb-2"></i>
+                <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Reporte de Calibración de Ojo Clínico</h2>
+                <p class="text-slate-500 text-xs font-mono">SISTEMA DE EVALUACIÓN AUTOMATIZADO ELITE 7.0</p>
+            </div>
+
+            <!-- Dashboard de Calibración -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+                <div class="bg-black/50 border border-borde-cyber p-4 rounded">
+                    <span class="text-xs text-slate-500 font-mono block uppercase">Precisión Visual</span>
+                    <span id="result-accuracy" class="text-4xl font-bold text-celeste font-mono block mt-1">100%</span>
+                    <span class="text-[10px] text-slate-500 font-mono mt-1 block">Aciertos teóricos puros</span>
+                </div>
+                <div class="bg-black/50 border border-borde-cyber p-4 rounded">
+                    <span class="text-xs text-slate-500 font-mono block uppercase">Tiempo Promedio</span>
+                    <span id="result-time" class="text-4xl font-bold text-slate-200 font-mono block mt-1">4.5s</span>
+                    <span class="text-[10px] text-slate-500 font-mono mt-1 block">Velocidad de inferencia</span>
+                </div>
+                <div class="bg-black/50 border border-borde-cyber p-4 rounded">
+                    <span class="text-xs text-slate-500 font-mono block uppercase">Rango Pericial</span>
+                    <span id="result-rank" class="text-lg font-bold text-esmeralda block mt-2 font-ui uppercase">PERITO CALIBRADO</span>
+                    <span class="text-[10px] text-slate-500 font-mono mt-1 block">Estatus de agudeza clínica</span>
+                </div>
+            </div>
+
+            <div class="bg-black/30 border border-borde-cyber p-5 rounded text-left mb-8 font-mono">
+                <h4 class="text-xs font-bold text-celeste uppercase mb-2">Devolución de la Dirección Académica:</h4>
+                <p id="result-feedback-text" class="text-xs text-slate-400 leading-relaxed text-justify">
+                    Analizando perfil de agudeza...
+                </p>
+            </div>
+
+            <div class="flex gap-4 justify-center">
+                <button onclick="resetSimulator()" class="bg-transparent hover:bg-neutral-900 text-slate-300 font-bold text-xs uppercase px-8 py-3.5 border border-borde-cyber transition tracking-wider">
+                    Volver al Cockpit
+                </button>
+                <button onclick="startChallengeMode()" class="bg-celeste text-black font-bold text-xs uppercase px-8 py-3.5 hover:bg-white hover:text-black transition tracking-wider">
+                    Reiniciar Desafío
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL PERSONALIZADO DE SISTEMA -->
+    <div id="custom-modal-alert" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-gris-panel border-2 border-borde-cyber rounded-lg max-w-md w-full p-6 shadow-2xl relative overflow-hidden">
+            <div id="modal-accent-strip" class="absolute top-0 left-0 w-full h-1 bg-celeste"></div>
+            
+            <div class="flex items-start gap-4 mt-2">
+                <div id="modal-icon-container" class="text-2xl text-celeste mt-0.5">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <div class="flex-grow">
+                    <h3 id="modal-title" class="text-white font-ui font-bold text-sm uppercase tracking-wide">NOTIFICACIÓN DEL SISTEMA</h3>
+                    <p id="modal-message" class="text-slate-400 text-xs leading-relaxed mt-2 text-justify">
+                        Detalles del mensaje procesado por Élite.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeCustomAlert()" class="bg-celeste text-black font-bold text-xs uppercase px-5 py-2.5 hover:bg-white transition duration-200">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER DE CONTROL INTERNO -->
+    <footer class="bg-black border-t border-borde-cyber px-6 py-3 flex justify-between items-center text-[10px] font-mono text-slate-500">
+        <span>AULA VIRTUAL CLÍNICA DE LA CONVERGENCIA — ÉLITE COCKPIT V.25.06</span>
+        <span>MÉTODO DE CONVERGENCIA PROYECTIVA • DR. PEREYRA</span>
+    </footer>
+
+    <!-- LOGICA DEL SIMULADOR (JAVASCRIPT) -->
+    <script>
+        // 1. GENERADOR DE AUDIO NATIVO (Sintetizador Web Audio API de tu Mac)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playFeedbackBeep(type) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === "success") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); // A5
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === "error") {
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(140, audioCtx.currentTime); 
+                    osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.4); 
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.45);
+                } else if (type === "complete") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.15);
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.3);
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.45);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.8);
+                }
+            } catch (err) {
+                console.log("AudioContext bloqueado o no soportado.");
+            }
+        }
+
+        // 2. BASE DE DATOS DE MARCADORES (FICHAS CLÍNICAS EXCLUSIVAS)
+        const markersDatabase = [
+            {
+                id: "B-01",
+                test: "Bender",
+                title: "Rotación de Figura A ($>45^\\circ$)",
+                indicator: "La figura A se dibuja rotada en un ángulo superior a 45 grados sobre su eje horizontal.",
+                correlate: "Inhabilidad para integrar representaciones visomotoras espaciales. Sospecha firme de organicidad neurológica y debilidad en las funciones del lóbulo parietal derecho o corteza prefrontal.",
+                convergence: "Debe correlacionarse con una severa caída del examen de realidad en Rorschach ($F+\\% < 60\\%$) para blindar un diagnóstico de organicidad cortical.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <g transform="translate(60, 80) rotate(50)">
+                        <circle cx="-25" cy="0" r="18" fill="none" stroke="#000" stroke-width="2" />
+                        <rect x="5" y="-15" width="26" height="26" fill="none" stroke="#000" stroke-width="2" transform="rotate(45 18 0)" />
+                    </g>
+                    <path d="M 60 40 Q 95 30 110 50" fill="none" stroke="red" stroke-width="1.5" stroke-dasharray="3,3" />
+                    <text x="115" y="45" fill="red" font-family="monospace" font-size="7">Rotación > 50°</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Fisura histérica en el Yo que no altera el control motor voluntario ni produce compromiso orgánico.", isCorrect: false },
+                    { id: "B", text: "Falla de integración visomotora espacial por compromiso orgánico / debilidad cortical.", isCorrect: true },
+                    { id: "C", text: "Simulación consciente del peritado para evitar juicio criminal mediante falseamiento deliberado.", isCorrect: false }
+                ]
+            },
+            {
+                id: "B-02",
+                test: "Bender",
+                title: "Perseveración de Puntos (Fig. 1)",
+                indicator: "El paciente dibuja más de 12 puntos seguidos de forma continuada y autómata en la Figura 1.",
+                correlate: "Incapacidad neurocognitiva prefrontal para frenar impulsos monótonos o automatismos conductuales. Fallas severas en las funciones ejecutivas de control inhibitorio.",
+                convergence: "Cruzar con respuestas en espacio en blanco ($S > 4$) en Rorschach para certificar impulsividad motora descontrolada.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <g transform="translate(15, 80)">
+                        <circle cx="0" cy="0" r="2.5" fill="#000" />
+                        <circle cx="15" cy="0" r="2.5" fill="#000" />
+                        <circle cx="30" cy="0" r="2.5" fill="#000" />
+                        <circle cx="45" cy="0" r="2.5" fill="#000" />
+                        <circle cx="60" cy="0" r="2.5" fill="#000" />
+                        <circle cx="75" cy="0" r="2.5" fill="#000" />
+                        <circle cx="90" cy="0" r="2.5" fill="#000" />
+                        <circle cx="105" cy="0" r="2.5" fill="#000" />
+                        <circle cx="120" cy="0" r="2.5" fill="#000" />
+                        <circle cx="135" cy="0" r="2.5" fill="#000" />
+                        <circle cx="150" cy="0" r="2.5" fill="#000" />
+                        <circle cx="165" cy="0" r="2.5" fill="#000" />
+                        <text x="0" y="-12" fill="red" font-family="monospace" font-size="7">Puntos dibujados: 16 (Anormal)</text>
+                    </g>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Déficit atencional primario sin correlato emocional o motor de descarga rítmica.", isCorrect: false },
+                    { id: "B", text: "Mecanismo defensivo de anulación maníaca frente al temor a la fragmentación psicótica.", isCorrect: false },
+                    { id: "C", text: "Fallas severas en el control inhibitorio y planificación por daño cortical prefrontal.", isCorrect: true }
+                ]
+            },
+            {
+                id: "L-01",
+                test: "Lluvia",
+                title: "Ausencia Total de Paraguas",
+                indicator: "El sujeto dibuja la figura humana completamente expuesta al agua sin ningún elemento protector.",
+                correlate: "Claudicación masiva de las defensas ambientales del Yo. El sujeto carece de un amortiguador eficaz entre el Self y la hostilidad del estresor exterior.",
+                convergence: "Cruzar con el Cuestionario Desiderativo si selecciona elementos inertes frágiles (Rosa de vidrio) para consolidar diagnóstico de Desvalimiento Defensivo.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <line x1="30" y1="20" x2="10" y2="150" stroke="#0284c7" stroke-width="1.2" />
+                    <line x1="90" y1="20" x2="70" y2="150" stroke="#0284c7" stroke-width="1.2" />
+                    <line x1="150" y1="20" x2="130" y2="150" stroke="#0284c7" stroke-width="1.2" />
+                    <circle cx="100" cy="55" r="10" fill="none" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="65" x2="100" y2="110" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="80" x2="80" y2="95" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="80" x2="120" y2="95" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="110" x2="85" y2="140" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="110" x2="115" y2="140" stroke="#000" stroke-width="2" />
+                    <text x="120" y="130" fill="red" font-family="monospace" font-size="7">Yo Desprotegido</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Ausencia de recursos defensivos (Yo desvalido) ante la hostilidad de estresores ambientales.", isCorrect: true },
+                    { id: "B", text: "Comportamiento exhibicionista histérico secundario que busca el castigo social deliberado.", isCorrect: false },
+                    { id: "C", text: "Excelente adaptabilidad al medio, disfrutando de las demandas externas sin barrera de filtro.", isCorrect: false }
+                ]
+            },
+            {
+                id: "L-02",
+                test: "Lluvia",
+                title: "Paraguas Gigante Asfixiante",
+                indicator: "El paraguas cubre de manera excesiva e hipertrófica toda la figura del personaje dibujado.",
+                correlate: "Defensa sumamente rígida, omnipotente e insostenible en el tiempo. El Yo utiliza toda su energía psíquica en defenderse, quedando paralizado.",
+                convergence: "Cruzar con parálisis asociativa o fracaso de catexias positivas en el Desiderativo ($TR > 45\\text{ s}$).",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <line x1="20" y1="20" x2="10" y2="150" stroke="#ff0000" stroke-width="1.2" stroke-dasharray="2,2"/>
+                    <line x1="170" y1="20" x2="160" y2="150" stroke="#ff0000" stroke-width="1.2" stroke-dasharray="2,2"/>
+                    <path d="M 60 70 Q 100 20 140 70 Z" fill="none" stroke="#000" stroke-width="2.5" />
+                    <line x1="100" y1="70" x2="100" y2="110" stroke="#000" stroke-width="2" />
+                    <circle cx="100" cy="85" r="5" fill="none" stroke="#000" stroke-width="1.2" />
+                    <line x1="100" y1="90" x2="100" y2="105" stroke="#000" stroke-width="1.2" />
+                    <text x="12" y="142" fill="red" font-family="monospace" font-size="7">Paraguas Gigante (Defensa Rígida)</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Fallas severas en el juicio de realidad con tendencias delirantes melancólicas secundarias.", isCorrect: false },
+                    { id: "B", text: "Mecanismo defensivo hiper-rígido y costoso que paraliza el funcionamiento adaptativo normal del Yo.", isCorrect: true },
+                    { id: "C", text: "Recurso adaptativo plástico y maduro ante demandas climáticas moderadas ordinarias.", isCorrect: false }
+                ]
+            },
+            {
+                id: "D-01",
+                test: "Desiderativo",
+                title: "Rosa de Vidrio (Símbolo Frágil)",
+                indicator: "El peritado responde en catexia positiva: 'Sería una rosa de vidrio para que no me toquen, porque me rompería'.",
+                correlate: "Elección de un objeto inerte de alta fragilidad estética. Revela un profundo temor a la fragmentación del Self y claudicación defensiva visceral.",
+                convergence: "Cruzar con el micrografismo extremo y el trazo tembloroso en el Bender para diagnosticar vulnerabilidad somática visceral.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <rect x="15" y="45" width="170" height="70" fill="#f8fafc" stroke="#e2e8f0" />
+                    <text x="22" y="65" fill="#0f172a" font-family="sans-serif" font-size="8" font-weight="bold">1° + "Rosa de Vidrio"</text>
+                    <text x="22" y="80" fill="#475569" font-family="sans-serif" font-size="7.5">Motivo: "Me rompería si me tocan..."</text>
+                    <text x="22" y="100" fill="red" font-family="monospace" font-size="8" font-weight="bold">> OBJETO INERTE FRÁGIL (Ruptura)</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Sensibilidad narcisista saludable con alta valoración de la estética del Self.", isCorrect: false },
+                    { id: "B", text: "Temor a la fragmentación del Yo y defensa por fragilización del objeto proyectado.", isCorrect: true },
+                    { id: "C", text: "Falla psicótica del lenguaje formal que simula demencia precoz de tipo catatónico.", isCorrect: false }
+                ]
+            },
+            {
+                id: "R-01",
+                test: "Rorschach",
+                title: "Espacios en Blanco Altos ($S > 4$)",
+                indicator: "El peritado presenta más de 4 respuestas en espacios en blanco de las láminas.",
+                correlate: "Marcador clínico de oposición sistemática severa, agresividad activa latente u hostilidad de carácter encubierto.",
+                convergence: "Cruzar con el ocultamiento de las manos detrás de la espalda en el Machover para blindar hipótesis pericial de psicopatía manipulativa.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <polygon points="100,20 160,80 130,140 70,140 40,80" fill="#333" />
+                    <polygon points="100,50 130,100 70,100" fill="#fff" stroke="red" stroke-width="1.5" />
+                    <text x="50" y="145" fill="red" font-family="monospace" font-size="8" font-weight="bold">Lector S Alto (S > 4)</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Rasgos de personality sumisos y dependientes que evitan la confrontación directa.", isCorrect: false },
+                    { id: "B", text: "Indicador pericial de oposición activa, agresividad encubierta y hostilidad manipuladora.", isCorrect: true },
+                    { id: "C", text: "Elevado nivel intelectual de abstracción científica pura sin correlación de carácter.", isCorrect: false }
+                ]
+            },
+            {
+                id: "H-01",
+                test: "HTP",
+                title: "Cicatriz en el Tronco",
+                indicator: "El paciente dibuja una cicatriz notable, nudo o sombreado oscuro en la corteza del Árbol.",
+                correlate: "Vivencia traumática real precoz que el Yo no pudo integrar ni simbolizar. Funciona como huella orgánica de trauma temprano.",
+                convergence: "Cruzar con omisión del ratón en la Lámina 3 del CAT-A para certificar dinámicas de maltrato intrafamiliar continuado.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <path d="M 90 140 L 90 90 Q 75 70 75 50 Q 100 55 100 50 Q 125 55 125 50 Q 110 70 110 140 Z" fill="none" stroke="#000" stroke-width="2" />
+                    <circle cx="100" cy="40" r="12" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="2,2" />
+                    <ellipse cx="100" cy="100" rx="4" ry="10" fill="#000" />
+                    <text x="112" y="104" fill="red" font-family="monospace" font-size="7" font-weight="bold">Trauma / Cicatriz</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Indicador gráfico de trauma vital temprano introyectado y daño de la coraza del Self.", isCorrect: true },
+                    { id: "B", text: "Deseo latente de regresión uterina materna debido a excesos de sobreprotección parental.", isCorrect: false },
+                    { id: "C", text: "Habilidad artística madura que busca representar la naturaleza botánica realista del objeto.", isCorrect: false }
+                ]
+            },
+            {
+                id: "M-01",
+                test: "Machover",
+                title: "Manos Ocultas Tras la Espalda",
+                indicator: "El personaje es dibujado con las manos totalmente ocultas detrás del tronco corporal de manera deliberada.",
+                correlate: "Indicador clínico de evasión, ocultamiento consciente, reticencia a la entrega de datos, culpabilidad severa o conducta antisocial.",
+                convergence: "Cruzar con respuestas S elevadas en Rorschach y excelente calidad formal ($F+\\%$) de fachada para certificar peritación de manipulación.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <circle cx="100" cy="50" r="14" fill="none" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="64" x2="100" y2="120" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="80" x2="80" y2="95" stroke="#000" stroke-width="2" />
+                    <path d="M 80 95 L 90 92" stroke="#000" stroke-width="2" />
+                    <line x1="100" y1="80" x2="120" y2="95" stroke="#000" stroke-width="2" />
+                    <path d="M 120 95 L 110 92" stroke="#000" stroke-width="2" />
+                    <text x="12" y="142" fill="red" font-family="monospace" font-size="7" font-weight="bold">Manos Detrás (Ocultamiento/Fraude)</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Incapacidad psicomotriz para resolver el dibujo anatómico complejo de las extremidades.", isCorrect: false },
+                    { id: "B", text: "Reticencia consciente, culpabilidad latente y tendencia antisocial al ocultamiento fraudulento.", isCorrect: true },
+                    { id: "C", text: "Personalidad ingenua e infantilizada que delega la entrega de responsabilidades laborales.", isCorrect: false }
+                ]
+            },
+            {
+                id: "F-01",
+                test: "Familia",
+                title: "Límites Difusos / Superposición",
+                indicator: "Los personajes familiares son dibujados encima de otros o con límites corporales difusos y fundidos.",
+                correlate: "Severo fallo en la delimitación de fronteras yoicas interpersonales. Vivencia de fusión patológica intrafamiliar o confusión del Self.",
+                convergence: "Cruzar con respuestas de contaminación extrema en Rorschach para certificar estructura psicótica de base.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <circle cx="90" cy="70" r="15" fill="none" stroke="#000" stroke-width="1.5" />
+                    <circle cx="110" cy="70" r="15" fill="none" stroke="#000" stroke-dasharray="2,2" stroke-width="1.5" />
+                    <line x1="90" y1="85" x2="90" y2="130" stroke="#000" stroke-width="1.5" />
+                    <line x1="110" y1="85" x2="110" y2="130" stroke="#000" stroke-dasharray="2,2" stroke-width="1.5" />
+                    <rect x="50" y="125" width="100" height="15" fill="red" opacity="0.1" />
+                    <text x="54" y="135" fill="red" font-family="monospace" font-size="6.5" font-weight="bold">SUPERPOSICIÓN / CONTAMINACIÓN DE LÍMITES</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Estrecho lazo afectivo saludable de dependencia mutua madura entre los miembros familiares.", isCorrect: false },
+                    { id: "B", text: "Fallo severo en la demarcación de fronteras de identidad yoica y simbiosis patológica.", isCorrect: true },
+                    { id: "C", text: "Falla de perspectiva visual por desarrollo intelectual artístico sobresaliente de vanguardia.", isCorrect: false }
+                ]
+            },
+            {
+                id: "C-01",
+                test: "CAT-A",
+                title: "Omisión del Ratón (Lám. 3)",
+                indicator: "El niño omite por completo al ratón de la historia o niega su presencia en la Lámina 3.",
+                correlate: "Mecanismo de fuga defensiva masivo ante la agresión del agresor omnipotente (el León). El Self del niño se 'borra' para no ser visto.",
+                convergence: "Cruzar con copa del árbol micrográfica o nudos de trauma en H-T-P para formalizar denuncia pericial de violencia física.",
+                svg: `
+                <svg viewBox="0 0 200 160" class="w-full h-40 bg-white">
+                    <rect x="70" y="50" width="60" height="70" fill="none" stroke="#000" stroke-width="1.5" />
+                    <circle cx="100" cy="80" r="12" fill="none" stroke="#ff0000" stroke-width="1" stroke-dasharray="2,2" />
+                    <circle cx="40" cy="130" r="5" fill="none" stroke="#000" stroke-width="1" />
+                    <line x1="35" y1="125" x2="45" y2="135" stroke="red" stroke-width="1.5" />
+                    <line x1="45" y1="125" x2="35" y2="135" stroke="red" stroke-width="1.5" />
+                    <text x="15" y="145" fill="red" font-family="monospace" font-size="7" font-weight="bold">León omnipotente / Omisión del Ratón (Self)</text>
+                </svg>
+                `,
+                options: [
+                    { id: "A", text: "Apatía cognitiva temporal o aburrimiento rutinario durante la toma del protocolo.", isCorrect: false },
+                    { id: "B", text: "Fuga defensiva yoica traumática para invisibilizar al Self frente a la figura paterna agresora.", isCorrect: true },
+                    { id: "C", text: "Estructura defensiva obsesiva que busca depurar de detalles innecesarios la narrativa.", isCorrect: false }
+                ]
+            }
+        ];
+
+        // ESTADO DE LA APLICACIÓN
+        let appMode = "menu"; // "menu", "practice", "challenge"
+        let currentQuestionIdx = 0;
+        let challengeScore = 0;
+        let selectedPracticeIdx = 0;
+        let challengeTimer = null;
+        let challengeTimeLeft = 15;
+        let challengeTimeAccumulated = 0;
+
+        // --- SISTEMA DE ALERTA MODAL PERSONALIZADA (CORRECCIÓN CRÍTICA DE INTERACTIVIDAD) ---
+        function showCustomAlert(title, message, type = "info") {
+            const modal = document.getElementById('custom-modal-alert');
+            const mTitle = document.getElementById('modal-title');
+            const mMessage = document.getElementById('modal-message');
+            const mAccent = document.getElementById('modal-accent-strip');
+            const mIconCont = document.getElementById('modal-icon-container');
+
+            mTitle.innerText = title.toUpperCase();
+            mMessage.innerHTML = message;
+
+            if (type === "success") {
+                mAccent.className = "absolute top-0 left-0 w-full h-1 bg-esmeralda";
+                mIconCont.className = "text-2xl text-esmeralda mt-0.5";
+                mIconCont.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else if (type === "error") {
+                mAccent.className = "absolute top-0 left-0 w-full h-1 bg-red-500";
+                mIconCont.className = "text-2xl text-red-500 mt-0.5";
+                mIconCont.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                mAccent.className = "absolute top-0 left-0 w-full h-1 bg-celeste";
+                mIconCont.className = "text-2xl text-celeste mt-0.5";
+                mIconCont.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeCustomAlert() {
+            document.getElementById('custom-modal-alert').classList.add('hidden');
+        }
+
+        // --- INICIALIZADORES DE MODO ---
+        function startPracticeMode() {
+            appMode = "practice";
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-practice').classList.remove('hidden');
+            document.getElementById('screen-challenge').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+
+            renderPracticeReactiveList();
+            loadPracticeReactive(0);
+        }
+
+        function startChallengeMode() {
+            appMode = "challenge";
+            currentQuestionIdx = 0;
+            challengeScore = 0;
+            challengeTimeAccumulated = 0;
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-practice').classList.add('hidden');
+            document.getElementById('screen-challenge').classList.remove('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+
+            loadChallengeQuestion();
+        }
+
+        function backToMenu() {
+            appMode = "menu";
+            clearInterval(challengeTimer);
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('screen-practice').classList.add('hidden');
+            document.getElementById('screen-challenge').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            closeCustomAlert();
+        }
+
+        function resetSimulator() {
+            backToMenu();
+        }
+
+        // --- MODO PRÁCTICA (MANEJO) ---
+        function renderPracticeReactiveList() {
+            const listContainer = document.getElementById('practice-reactives-list');
+            listContainer.innerHTML = markersDatabase.map((m, idx) => `
+                <button onclick="loadPracticeReactive(${idx})" class="w-full text-left bg-black border ${idx === selectedPracticeIdx ? 'border-esmeralda text-white' : 'border-neutral-950 text-slate-500'} hover:border-esmeralda/50 transition text-xs font-mono py-2.5 px-3 uppercase tracking-wider block">
+                    ⚡ ${m.id} - ${m.test.toUpperCase()}: ${m.title.substring(0, 18)}...
+                </button>
+            `).join('');
+        }
+
+        function loadPracticeReactive(idx) {
+            selectedPracticeIdx = idx;
+            renderPracticeReactiveList();
+
+            const m = markersDatabase[idx];
+            document.getElementById('practice-badge-test').innerText = m.test.toUpperCase();
+            document.getElementById('practice-id-label').innerText = `MARCADOR: ${m.id}`;
+            document.getElementById('practice-svg-container').innerHTML = m.svg;
+            document.getElementById('practice-title').innerText = m.title;
+            document.getElementById('practice-origin').innerText = `Reactivo: ${m.test} (${m.id})`;
+            document.getElementById('practice-correlate').innerHTML = m.correlate;
+            document.getElementById('practice-convergence').innerHTML = m.convergence;
+
+            // Renderizar LaTeX en práctica
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // --- MODO DESAFÍO (LÓGICA COCKPIT) ---
+        function loadChallengeQuestion() {
+            if (currentQuestionIdx >= markersDatabase.length) {
+                // Finalizó el desafío
+                finishChallenge();
+                return;
+            }
+
+            // Reiniciar cronómetro
+            clearInterval(challengeTimer);
+            challengeTimeLeft = 15;
+            document.getElementById('challenge-timer-label').innerText = `${challengeTimeLeft}s`;
+            document.getElementById('challenge-timer-bar').style.width = '100%';
+            document.getElementById('challenge-timer-bar').className = 'h-full bg-celeste transition-all duration-1000';
+            
+            // Seteo de Alerta
+            setChallengeAlert("neutral", "SISTEMA EN ESPERA DE RESPUESTA...");
+
+            // Cargar datos
+            const m = markersDatabase[currentQuestionIdx];
+            document.getElementById('challenge-question-num').innerText = `${currentQuestionIdx + 1}/10`;
+            document.getElementById('challenge-svg-container').innerHTML = m.svg;
+            document.getElementById('challenge-origin-tag').innerText = `Reactivo: ${m.test} (${m.id})`;
+            document.getElementById('challenge-indicator-desc').innerText = m.indicator;
+
+            // Renderizar Opciones de Respuesta
+            const optionsContainer = document.getElementById('challenge-options-container');
+            optionsContainer.innerHTML = m.options.map(opt => `
+                <button onclick="verifyChallengeAnswer('${opt.id}')" class="w-full text-left bg-black/60 hover:bg-black border border-borde-cyber hover:border-celeste rounded-lg p-3.5 transition duration-200 cursor-pointer flex items-center gap-4 group">
+                    <span class="w-5 h-5 rounded-full border border-borde-cyber text-slate-500 text-xs font-bold flex items-center justify-center group-hover:border-celeste group-hover:text-celeste font-mono">${opt.id}</span>
+                    <span class="text-xs text-slate-300 font-mono font-normal leading-relaxed">${opt.text}</span>
+                </button>
+            `).join('');
+
+            // Renderizar LaTeX en desafío
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise();
+            }
+
+            // Iniciar cuenta regresiva
+            challengeTimer = setInterval(() => {
+                challengeTimeLeft--;
+                challengeTimeAccumulated++;
+                document.getElementById('challenge-timer-label').innerText = `${challengeTimeLeft}s`;
+                
+                // Animación de barra de tiempo
+                const widthPct = (challengeTimeLeft / 15) * 100;
+                document.getElementById('challenge-timer-bar').style.width = `${widthPct}%`;
+
+                if (challengeTimeLeft <= 5) {
+                    document.getElementById('challenge-timer-bar').className = 'h-full bg-red-500 transition-all duration-1000';
+                    setChallengeAlert("danger", "⚠️ ALERTA: TIEMPO CRÍTICO DE EVALUACIÓN.");
+                }
+
+                if (challengeTimeLeft <= 0) {
+                    clearInterval(challengeTimer);
+                    // Penalización por timeout
+                    playFeedbackBeep("error");
+                    setChallengeAlert("danger", "❌ FUERA DE TIEMPO: SINAPSE CLÍNICA DETENIDA.");
+                    showCustomAlert("Evaluación", "Se ha agotado el tiempo para esta inferencia. El Yo del perito se ha congelado ante la tensión diagnóstica.", "error");
+                    
+                    // Avanzar a la siguiente pregunta cerrando modal
+                    setTimeout(() => {
+                        closeCustomAlert();
+                        currentQuestionIdx++;
+                        loadChallengeQuestion();
+                    }, 2500);
+                }
+            }, 1000);
+        }
+
+        function verifyChallengeAnswer(selectedId) {
+            clearInterval(challengeTimer);
+            const m = markersDatabase[currentQuestionIdx];
+            const optionObj = m.options.find(o => o.id === selectedId);
+
+            if (!optionObj) return;
+
+            // Deshabilitar todos los botones para que no hagan doble clic
+            const buttons = document.querySelectorAll('#challenge-options-container button');
+            buttons.forEach(b => b.classList.add('pointer-events-none', 'opacity-50'));
+
+            if (optionObj.isCorrect) {
+                challengeScore += 10;
+                playFeedbackBeep("success");
+                setChallengeAlert("success", "✨ INFERENCIA CORRECTA. CONVERGENCIA VALIDAD.");
+                showCustomAlert("Acierto Clínico", "<strong>Inferencia Correcta:</strong> Ha mapeado el indicador con el correlato neurobiológico y la defensa yoica exacta bajo los lineamientos de Élite.", "success");
+            } else {
+                playFeedbackBeep("error");
+                setChallengeAlert("danger", "❌ ERROR PERICIAL: DIAGNÓSTICO EN RIESGO DE IMPUGNACIÓN.");
+                showCustomAlert("Fallo Diagnóstico", "La opción elegida no posee un correlato clínico o metapsicológico empírico válido para este reactivo. Cuidado con la impugnación del fiscal.", "error");
+            }
+
+            // Siguiente pregunta después de cerrar el modal
+            setTimeout(() => {
+                closeCustomAlert();
+                currentQuestionIdx++;
+                loadChallengeQuestion();
+            }, 3000);
+        }
+
+        function setChallengeAlert(type, message) {
+            const dot = document.getElementById('challenge-alert-dot');
+            const label = document.getElementById('challenge-alert-message');
+
+            label.innerText = message;
+
+            if (type === "neutral") {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-slate-600";
+                label.className = "text-[11px] font-mono text-slate-500";
+            } else if (type === "success") {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-esmeralda animate-ping";
+                label.className = "text-[11px] font-mono text-esmeralda text-glow-esmeralda font-bold";
+            } else if (type === "danger") {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse";
+                label.className = "text-[11px] font-mono text-red-500 font-bold";
+            }
+        }
+
+        // --- FIN DE DESAFÍO / REPORTE ---
+        function finishChallenge() {
+            playFeedbackBeep("complete");
+            appMode = "results";
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-practice').classList.add('hidden');
+            document.getElementById('screen-challenge').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            document.getElementById('result-accuracy').innerText = `${challengeScore}%`;
+            
+            const avgTime = (challengeTimeAccumulated / 10).toFixed(1);
+            document.getElementById('result-time').innerText = `${avgTime}s`;
+
+            const rankLabel = document.getElementById('result-rank');
+            const feedbackText = document.getElementById('result-feedback-text');
+
+            if (challengeScore >= 90) {
+                rankLabel.innerText = "PERITO CALIBRADO ÉLITE";
+                rankLabel.className = "text-lg font-bold text-esmeralda font-ui block mt-2 tracking-wider";
+                feedbackText.innerText = `Excepcional nivel de reflejos. Ha demostrado poseer un ojo clínico sumamente calibrado en la Clínica de la Convergencia. Su capacidad para asociar instantáneamente la variable visomotora con el correlato psicodinámico desactiva cualquier intento de impugnación forense. Está listo para el peritaje de alta complejidad militar y judicial.`;
+            } else if (challengeScore >= 70) {
+                rankLabel.innerText = "CLÍNICO AVANZADO";
+                rankLabel.className = "text-lg font-bold text-yellow-500 font-ui block mt-2 tracking-wider";
+                feedbackText.innerText = `Buen nivel técnico general. Sus respuestas fueron mayormente precisas, demostrando conocimiento sólido del Sistema ÉLITE. No obstante, sus tiempos de respuesta o fallas asiladas en reactivos desiderativos complejos indican la necesidad de mayor entrenamiento con el fichero de práctica antes de enfrentarse a un tribunal penal.`;
+            } else {
+                rankLabel.innerText = "CLÍNICO INTUITIVO";
+                rankLabel.className = "text-lg font-bold text-red-500 font-ui block mt-2 tracking-wider";
+                feedbackText.innerText = `Alerta: Su agudeza clínica muestra severas brechas. Incurrir en diagnósticos asociativos erróneos o exceder los tiempos de interpretación expone el dictamen pericial a la descalificación inmediata del jurado. Se le ordena volver de forma inmediata al Fichero de Práctica para pulir sus matrices teóricas.`;
+            }
+        }
+    </script>
+</body>
+</html>
